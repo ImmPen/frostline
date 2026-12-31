@@ -46,5 +46,50 @@
             <source>Frostline</source>
             <translation>Frostline</translation>
         </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="35"/>
+            <source>Add audio files to Music and reopen Frostline.</source>
+            <translation>Add audio files to Music and reopen Frostline.</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="42"/>
+            <source>Position: %1 ms</source>
+            <translation>Position: %1 ms</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="52"/>
+            <source>Previous</source>
+            <translation>Previous</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="59"/>
+            <source>Pause</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="59"/>
+            <source>Play</source>
+            <translation>Play</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="66"/>
+            <source>Next</source>
+            <translation>Next</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="75"/>
+            <source>Volume: %1%</source>
+            <translation>Volume: %1%</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="85"/>
+            <source>Volume −</source>
+            <translation>Volume −</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="92"/>
+            <source>Volume +</source>
+            <translation>Volume +</translation>
+        </message>
     </context>
 </TS>

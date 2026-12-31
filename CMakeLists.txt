@@ -22,6 +22,8 @@ set(SOURCES
     qml/pages/AboutPage.qml
     qml/pages/MainPage.qml
     src/main.cpp
+    src/PlayerController.cpp
+    src/PlayerController.h
 )
 
 set(CMAKE_SKIP_RPATH FALSE)
