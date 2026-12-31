@@ -21,6 +21,7 @@ set(SOURCES
     qml/cover/DefaultCoverPage.qml
     qml/pages/AboutPage.qml
     qml/pages/MainPage.qml
+    qml/pages/ControlWheel.qml
     src/main.cpp
     src/PlayerController.cpp
     src/PlayerController.h

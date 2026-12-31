@@ -1,5 +1,8 @@
 #include "PlayerController.h"
 
+#include <QBuffer>
+#include <QImage>
+#include <QMediaMetaData>
 #include <QDebug>
 #include <QDir>
 #include <QMediaContent>
@@ -12,6 +15,9 @@
 PlayerController::PlayerController(const QString &musicPath, QObject *parent)
     : QObject(parent)
 {
+    connect(&player_, &QMediaPlayer::durationChanged, this, &PlayerController::durationChanged);
+    connect(&player_, static_cast<void (QMediaObject::*)()>(&QMediaObject::metaDataChanged),
+            this, &PlayerController::trackChanged);
     connect(&player_, &QMediaPlayer::stateChanged, this, &PlayerController::playingChanged);
     connect(&player_, &QMediaPlayer::positionChanged, this, &PlayerController::positionChanged);
     connect(&player_, &QMediaPlayer::volumeChanged, this, &PlayerController::volumeChanged);
@@ -54,7 +60,42 @@ int PlayerController::trackCount() const
 
 QString PlayerController::trackName() const
 {
-    return trackIndex_ >= 0 ? tracks_.at(trackIndex_).fileName() : QString();
+    if (trackIndex_ < 0)
+        return {};
+    const QString title = player_.metaData(QMediaMetaData::Title).toString().trimmed();
+    return title.isEmpty() ? tracks_.at(trackIndex_).completeBaseName() : title;
+}
+
+QString PlayerController::artist() const
+{
+    const QString artists = player_.metaData(QMediaMetaData::ContributingArtist)
+                                  .toStringList().join(QStringLiteral(", ")).trimmed();
+    return artists.isEmpty() ? player_.metaData(QMediaMetaData::AlbumArtist).toString() : artists;
+}
+
+QString PlayerController::cover() const
+{
+    if (trackIndex_ < 0)
+        return {};
+
+    const QImage image = player_.metaData(QMediaMetaData::CoverArtImage).value<QImage>();
+    if (!image.isNull()) {
+        QBuffer buffer;
+        buffer.open(QIODevice::WriteOnly);
+        if (image.scaled(400, 400, Qt::KeepAspectRatio, Qt::SmoothTransformation).save(&buffer, "PNG"))
+            return QStringLiteral("data:image/png;base64,") + QString::fromLatin1(buffer.data().toBase64());
+    }
+
+    const QFileInfo &track = tracks_.at(trackIndex_);
+    const QStringList names {track.completeBaseName(), QStringLiteral("cover"), QStringLiteral("folder")};
+    for (const QString &name : names) {
+        for (const QString &suffix : {QStringLiteral(".jpg"), QStringLiteral(".png"), QStringLiteral(".jpeg")}) {
+            const QFileInfo file(track.dir(), name + suffix);
+            if (file.isFile() && file.isReadable())
+                return QUrl::fromLocalFile(file.absoluteFilePath()).toString();
+        }
+    }
+    return {};
 }
 
 void PlayerController::setShuffle(bool enabled)
