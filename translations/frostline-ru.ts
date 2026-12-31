@@ -32,14 +32,6 @@
         </message>
     </context>
     <context>
-        <name>DefaultCoverPage</name>
-        <message>
-            <location filename="../qml/cover/DefaultCoverPage.qml" line="10"/>
-            <source>Frostline</source>
-            <translation>Frostline</translation>
-        </message>
-    </context>
-    <context>
         <name>MainPage</name>
         <message>
             <location filename="../qml/pages/MainPage.qml" line="142"/>

@@ -18,7 +18,6 @@ qt5_add_translation(QmFiles ${TsFiles})
 
 set(SOURCES
     qml/${short_name}.qml
-    qml/cover/DefaultCoverPage.qml
     qml/pages/AboutPage.qml
     qml/pages/MainPage.qml
     qml/pages/ControlWheel.qml
