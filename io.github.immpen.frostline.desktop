@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=io.github.immpen.frostline
+Exec=/usr/bin/io.github.immpen.frostline
+Name=Frostline
+Name[ru]=Frostline
+
+[X-Application]
+Permissions=Audio;Downloads;MediaIndexing;Music;RemovableMedia
+OrganizationName=io.github.immpen
+ApplicationName=frostline
+ExecDBus=/usr/bin/io.github.immpen.frostline
