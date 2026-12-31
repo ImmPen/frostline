@@ -11,18 +11,18 @@ ApplicationWindow {
                 enabled: playerController.trackCount > 0
 
                 CoverAction {
-                    iconSource: "image://theme/icon-cover-previous-song"
+                    iconSource: Qt.resolvedUrl("assets/cover/previous.png")
                     onTriggered: playerController.previousTrack()
                 }
 
                 CoverAction {
-                    iconSource: playerController.playing ? "image://theme/icon-cover-pause"
-                                                         : "image://theme/icon-cover-play"
+                    iconSource: playerController.playing ? Qt.resolvedUrl("assets/cover/pause.png")
+                                                         : Qt.resolvedUrl("assets/cover/play.png")
                     onTriggered: playerController.togglePlayback()
                 }
 
                 CoverAction {
-                    iconSource: "image://theme/icon-cover-next-song"
+                    iconSource: Qt.resolvedUrl("assets/cover/next.png")
                     onTriggered: playerController.nextTrack()
                 }
             }
