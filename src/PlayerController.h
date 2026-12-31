@@ -9,6 +9,7 @@ class PlayerController : public QObject
     Q_OBJECT
     Q_PROPERTY(int trackCount READ trackCount CONSTANT)
     Q_PROPERTY(QString trackName READ trackName NOTIFY trackChanged)
+    Q_PROPERTY(bool shuffle READ shuffle WRITE setShuffle NOTIFY shuffleChanged)
     Q_PROPERTY(bool playing READ isPlaying NOTIFY playingChanged)
     Q_PROPERTY(qint64 position READ position NOTIFY positionChanged)
     Q_PROPERTY(int volume READ volume WRITE setVolume NOTIFY volumeChanged)
@@ -18,6 +19,8 @@ public:
 
     int trackCount() const;
     QString trackName() const;
+    bool shuffle() const { return !originalOrder_.isEmpty(); }
+    void setShuffle(bool enabled);
     bool isPlaying() const;
     qint64 position() const;
     int volume() const;
@@ -29,6 +32,7 @@ public:
 
 signals:
     void trackChanged();
+    void shuffleChanged();
     void playingChanged();
     void positionChanged(qint64 position);
     void volumeChanged(int volume);
@@ -38,6 +42,7 @@ private:
     void moveTrack(int offset);
 
     QFileInfoList tracks_;
+    QFileInfoList originalOrder_;
     int trackIndex_ = -1;
     QMediaPlayer player_;
 };

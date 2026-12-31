@@ -94,5 +94,13 @@ Page {
                 onClicked: playerController.volume += 10
             }
         }
+
+        Button {
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: parent.width
+            enabled: playerController.trackCount > 1
+            text: playerController.shuffle ? qsTr("Shuffle: on") : qsTr("Shuffle: off")
+            onClicked: playerController.shuffle = !playerController.shuffle
+        }
     }
 }

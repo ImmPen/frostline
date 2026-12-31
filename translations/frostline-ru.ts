@@ -91,5 +91,15 @@
             <source>Volume +</source>
             <translation>Громче</translation>
         </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="102"/>
+            <source>Shuffle: on</source>
+            <translation>Вперемешку: вкл.</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="102"/>
+            <source>Shuffle: off</source>
+            <translation>Вперемешку: выкл.</translation>
+        </message>
     </context>
 </TS>

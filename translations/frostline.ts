@@ -91,5 +91,15 @@
             <source>Volume +</source>
             <translation>Volume +</translation>
         </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="102"/>
+            <source>Shuffle: on</source>
+            <translation>Shuffle: on</translation>
+        </message>
+        <message>
+            <location filename="../qml/pages/MainPage.qml" line="102"/>
+            <source>Shuffle: off</source>
+            <translation>Shuffle: off</translation>
+        </message>
     </context>
 </TS>

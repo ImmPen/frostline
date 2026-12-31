@@ -6,6 +6,8 @@
 #include <QStringList>
 #include <QTimer>
 #include <QUrl>
+#include <algorithm>
+#include <random>
 
 PlayerController::PlayerController(const QString &musicPath, QObject *parent)
     : QObject(parent)
@@ -25,6 +27,9 @@ PlayerController::PlayerController(const QString &musicPath, QObject *parent)
 
         // Let the backend finish stopping the current track before starting the next one.
         QTimer::singleShot(0, this, [this] {
+            if (tracks_.isEmpty() || player_.mediaStatus() != QMediaPlayer::EndOfMedia)
+                return;
+
             selectTrack((trackIndex_ + 1) % tracks_.size());
             player_.play();
         });
@@ -50,6 +55,25 @@ int PlayerController::trackCount() const
 QString PlayerController::trackName() const
 {
     return trackIndex_ >= 0 ? tracks_.at(trackIndex_).fileName() : QString();
+}
+
+void PlayerController::setShuffle(bool enabled)
+{
+    if (enabled == shuffle() || trackCount() < 2)
+        return;
+
+    if (enabled) {
+        originalOrder_ = tracks_;
+        tracks_.move(trackIndex_, 0);
+        trackIndex_ = 0;
+        std::mt19937 generator(std::random_device{}());
+        std::shuffle(tracks_.begin() + 1, tracks_.end(), generator);
+    } else {
+        trackIndex_ = originalOrder_.indexOf(tracks_.at(trackIndex_));
+        tracks_.swap(originalOrder_);
+        originalOrder_.clear();
+    }
+    emit shuffleChanged();
 }
 
 bool PlayerController::isPlaying() const
