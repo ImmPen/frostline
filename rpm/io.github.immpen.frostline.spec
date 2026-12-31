@@ -1,6 +1,6 @@
 Name:       io.github.immpen.frostline
 Summary:    Скевоморфный аудиоплеер
-Version:    0.1
+Version:    0.1.0
 Release:    1
 License:    BSD-3-Clause
 URL:        https://auroraos.ru
