@@ -14,12 +14,21 @@ Page {
         return Math.floor(seconds / 60) + ":" + ("0" + seconds % 60).slice(-2)
     }
 
-    Rectangle {
+    Image {
         anchors.fill: parent
-        gradient: Gradient {
-            GradientStop { position: 0; color: "#374148" }
-            GradientStop { position: 0.48; color: "#151e24" }
-            GradientStop { position: 1; color: "#263138" }
+        source: "../assets/steampunk/housing.png"
+        fillMode: Image.Tile
+        sourceSize.width: Math.max(1, Math.min(1024, Math.ceil(page.unit * 400)))
+    }
+
+    Repeater {
+        model: ["corner-tl", "corner-tr", "corner-br", "corner-bl"]
+        MetalImage {
+            asset: modelData
+            width: 26 * page.unit
+            height: width
+            x: index === 0 || index === 3 ? 0 : page.width - width
+            y: index < 2 ? 0 : page.height - height
         }
     }
 
@@ -44,14 +53,36 @@ Page {
                 color: "#e7bd89"
             }
 
-            IconButton {
+            MetalImage {
+                asset: "snowflake"
+                x: 38 * page.unit
+                y: 6 * page.unit
+                width: 37 * page.unit
+                height: width
+            }
+
+            MouseArea {
+                id: about
                 objectName: "aboutButton"
                 anchors.right: parent.right
-                anchors.rightMargin: 12 * page.unit
+                anchors.rightMargin: 31 * page.unit
                 width: 48 * page.unit
                 height: width
-                icon.source: "image://theme/icon-m-about"
                 onClicked: pageStack.push(Qt.resolvedUrl("AboutPage.qml"))
+
+                MetalImage {
+                    anchors.centerIn: parent
+                    width: 36 * page.unit
+                    height: width
+                    asset: about.pressed ? "button-small-pressed" : "button-small-normal"
+                    Text {
+                        anchors.centerIn: parent
+                        text: "i"
+                        font.bold: true
+                        font.pixelSize: 19 * page.unit
+                        color: "#ffda99"
+                    }
+                }
             }
 
             Rectangle {
@@ -60,12 +91,7 @@ Page {
                 y: 49 * page.unit
                 width: parent.width - 2 * x
                 height: 225 * page.unit
-                radius: 16 * page.unit
-                gradient: Gradient {
-                    GradientStop { position: 0; color: "#f6d4a0" }
-                    GradientStop { position: 0.4; color: "#985831" }
-                    GradientStop { position: 1; color: "#cf955b" }
-                }
+                color: "transparent"
 
                 Rectangle {
                     anchors.fill: parent
@@ -191,41 +217,69 @@ Page {
                         font.pixelSize: 15 * page.unit
                         text: playerController.duration > 0 ? page.clockText(playerController.duration) : "--:--"
                     }
+                    Image {
+                        anchors.fill: parent
+                        anchors.margins: 6 * page.unit
+                        source: "../assets/steampunk/glass.png"
+                        fillMode: Image.Tile
+                        sourceSize.width: Math.max(1, Math.ceil(width))
+                        opacity: 0.25
+                    }
+                }
+
+                MetalImage {
+                    anchors.fill: parent
+                    asset: "display-frame"
                 }
             }
 
-            Rectangle {
+            MouseArea {
+                id: shuffleButton
                 anchors.left: bezel.left
-                y: 289 * page.unit
-                width: 190 * page.unit
-                height: 44 * page.unit
-                radius: height / 2
-                color: shuffleButton.pressed ? "#384249" : "#10191e"
-                border.color: playerController.shuffle ? "#9fdfed" : "#85674c"
-                opacity: enabled ? 1 : 0.55
+                y: 285 * page.unit
+                width: 218 * page.unit
+                height: 52 * page.unit
                 enabled: playerController.trackCount > 1
-                Text {
-                    anchors.centerIn: parent
-                    text: playerController.shuffle ? qsTr("Shuffle: on") : qsTr("Shuffle: off")
-                    font.pixelSize: 15 * page.unit
-                    color: playerController.shuffle ? "#9fdfed" : "#e7bd89"
+                opacity: enabled ? 1 : 0.55
+                onClicked: playerController.shuffle = !playerController.shuffle
+
+                MetalImage {
+                    id: slider
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 80 * page.unit
+                    height: width * 408 / 864
+                    asset: playerController.shuffle ? "switch-on" : "switch-off"
+                    scale: shuffleButton.pressed ? 0.96 : 1
                 }
-                MouseArea {
-                    id: shuffleButton
-                    anchors.fill: parent
-                    onClicked: playerController.shuffle = !playerController.shuffle
+                Text {
+                    anchors.left: slider.right
+                    anchors.leftMargin: 7 * page.unit
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: playerController.shuffle ? qsTr("Shuffle: on") : qsTr("Shuffle: off")
+                    font.pixelSize: 14 * page.unit
+                    color: playerController.shuffle ? "#ffd38c" : "#dae1e3"
                 }
             }
+
             Text {
                 anchors.right: bezel.right
-                y: 301 * page.unit
+                anchors.verticalCenter: shuffleButton.verticalCenter
                 text: qsTr("Volume: %1%").arg(playerController.volume)
                 color: "#e7bd89"
                 font.pixelSize: 15 * page.unit
             }
         }
 
+        MetalImage {
+            anchors.right: wheel.right
+            anchors.bottom: wheel.bottom
+            width: 23 * page.unit
+            height: width
+            asset: playerController.playing ? "led-on" : "led-off"
+        }
+
         ControlWheel {
+            id: wheel
             width: 324 * page.unit
             x: (page.wide ? 428 : 38) * page.unit
             y: (page.wide ? 33 : 353) * page.unit

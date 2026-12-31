@@ -34,32 +34,32 @@
     <context>
         <name>MainPage</name>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="142"/>
+            <location filename="../qml/pages/MainPage.qml" line="168"/>
             <source>No tracks</source>
             <translation>No tracks</translation>
         </message>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="153"/>
+            <location filename="../qml/pages/MainPage.qml" line="179"/>
             <source>Add audio files to Music and reopen Frostline.</source>
             <translation>Add audio files to Music and reopen Frostline.</translation>
         </message>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="154"/>
+            <location filename="../qml/pages/MainPage.qml" line="180"/>
             <source>Unknown artist</source>
             <translation>Unknown artist</translation>
         </message>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="209"/>
+            <location filename="../qml/pages/MainPage.qml" line="258"/>
             <source>Shuffle: on</source>
             <translation>Shuffle: on</translation>
         </message>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="209"/>
+            <location filename="../qml/pages/MainPage.qml" line="258"/>
             <source>Shuffle: off</source>
             <translation>Shuffle: off</translation>
         </message>
         <message>
-            <location filename="../qml/pages/MainPage.qml" line="222"/>
+            <location filename="../qml/pages/MainPage.qml" line="267"/>
             <source>Volume: %1%</source>
             <translation>Volume: %1%</translation>
         </message>

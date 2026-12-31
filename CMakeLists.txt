@@ -21,6 +21,7 @@ set(SOURCES
     qml/pages/AboutPage.qml
     qml/pages/MainPage.qml
     qml/pages/ControlWheel.qml
+    qml/pages/MetalImage.qml
     src/main.cpp
     src/PlayerController.cpp
     src/PlayerController.h
